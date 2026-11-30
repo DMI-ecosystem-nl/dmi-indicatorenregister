@@ -2,7 +2,7 @@
 // Every page and view goes through these helpers so counts never disagree.
 
 import { actions, indicators, meta, questions } from "@/data/generated/register";
-import { domainOrder, registerGeschiktheid, type Schaal } from "@/data/taxonomy";
+import { domainOrder, indicatorTypes, registerGeschiktheid, type Schaal } from "@/data/taxonomy";
 import type {
   BlueprintAction,
   DomainCode,
@@ -77,6 +77,19 @@ export function domainStats() {
   });
 }
 
+/** Number of indicators per indicator type (0–9), in chain order. */
+export function typeCounts(items: Indicator[] = indicators) {
+  return indicatorTypes.map((t) => ({ type: t, count: items.filter((i) => i.type === t.value).length }));
+}
+
+/** Per DMI domain (by hoofddomein, each indicator counted once): indicators per type. */
+export function typeCountsByDomain() {
+  return domainOrder.map((code) => {
+    const items = indicators.filter((i) => i.domain === code);
+    return { code, total: items.length, types: typeCounts(items) };
+  });
+}
+
 /** Normalise the free-text scale columns into one facet value. */
 export function schaalOf(indicator: Indicator): Schaal {
   const text = (indicator.laagsteSchaal ?? "").toLowerCase();
@@ -106,6 +119,8 @@ export const totals = {
   indicators: indicators.length,
   counts: countByGeschiktheid(indicators),
   questions: questions.length,
+  /** Monitoringsvragen with at least one Geschikt indicator (the "monitoringsbehoeften" of the register). */
+  questionsGeschikt: questions.filter((q) => q.counts.goed > 0).length,
   actions: actions.length,
   /** Blauwdruk actions with at least one indicator in the register. */
   actionsCovered: actions.filter((a) => a.vraagIds.length > 0).length,

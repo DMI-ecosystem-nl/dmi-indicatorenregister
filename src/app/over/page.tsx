@@ -15,21 +15,26 @@ export default function OverPage() {
         crumbs={[{ label: "Over" }]}
         eyebrow="Colofon"
         title="Over dit register"
-        description="Op deze website kun je het DMI indicatorenregister doorzoeken en delen. De inhoud is een werkbaar concept. De DMI Indicatoren community toetst de inhoud dit najaar."
+        description={`Op deze website kun je het DMI indicatorenregister doorzoeken en delen. Dit is versie ${meta.version}, de definitieve versie van 2026.`}
       />
       <Container className="grid gap-10 py-10 lg:grid-cols-[1fr_360px]">
         <div className="space-y-8 text-sm leading-relaxed">
           <section className="space-y-3">
             <h2 className="font-heading text-xl font-semibold text-dmi-navy">Wat staat erin?</h2>
-            {meta.intro.split("\n\n").map((p) => (
-              <p key={p}>{p}</p>
-            ))}
+            {/* Only the method paragraph: the rest of the intro describes the v0.9 draft. */}
+            <p>{meta.intro.split("\n\n")[1]}</p>
+            <p>
+              Meer dan 300 bestaande indicatoren zijn beoordeeld. Lees bij{" "}
+              <Link href="/methodiek" className="text-dmi-blue hover:underline">Proces &amp; methodiek</Link> hoe en
+              op welke criteria.
+            </p>
           </section>
           <section className="space-y-3">
             <h2 className="font-heading text-xl font-semibold text-dmi-navy">Status</h2>
             <p>
-              Versie <strong>v{meta.version}</strong> ({formatDate(meta.versionDate)}) is een concept. Versie 1.0 van het
-              register en het dashboard komt op <strong>2 december 2026</strong>. In 2027 volgen de inrichting van
+              Versie <strong>{meta.version}</strong> ({formatDate(meta.versionDate)}) is de definitieve versie van het
+              register voor 2026. Het register en het dashboard worden op <strong>2 december 2026</strong> opgeleverd.
+              In 2027 volgen de inrichting van
               organisatie en beheer en het testen in de praktijk.
             </p>
           </section>
@@ -37,17 +42,13 @@ export default function OverPage() {
             <h2 className="font-heading text-xl font-semibold text-dmi-navy">Verwerking van de bronnen</h2>
             <ul className="list-disc space-y-1.5 pl-5">
               <li>
-                Alle indicatoren komen uit de uitdraai van het register, versie {meta.version} (
+                Alle indicatoren komen uit het register, versie {meta.version} (
                 {formatDate(meta.versionDate)}). Daarin staan {totals.counts.goed} geschikte en{" "}
                 {totals.counts.gewenst} gewenste indicatoren.
               </li>
               <li>
-                Uit dezelfde uitdraai komen per indicator de beschrijving, de link naar de brondata, het hoofddomein en
+                Uit hetzelfde bestand komen per indicator de beschrijving, de link naar de brondata, het hoofddomein en
                 de andere relevante domeinen, de koppeling met de Blauwdruk G40 en de metadata.
-              </li>
-              <li>
-                De Blauwdruk G40-vertaling, de volledige formulering van de monitoringsvragen en de stand van het proces
-                komen uit het werkbare concept van het register ({formatDate(meta.backgroundDate)}).
               </li>
               <li>
                 Sommige indicator-ID’s komen in de bron twee keer voor. Deze site geeft ze een uniek webadres.
@@ -80,7 +81,7 @@ export default function OverPage() {
               {[
                 [totals.counts.goed, "geschikt"],
                 [totals.counts.gewenst, "gewenst"],
-                [totals.questions, "monitoringsvragen"],
+                [totals.questionsGeschikt, "monitoringsbehoeften"],
                 [totals.actions, "G40-acties"],
                 [totals.bronnen, "bronnen"],
                 [totals.domains, "domeinen"],

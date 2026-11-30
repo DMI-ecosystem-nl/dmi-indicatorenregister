@@ -8,6 +8,7 @@ import { IndicatorRow } from "@/components/indicator-row";
 import { Container } from "@/components/page-header";
 import { Reveal } from "@/components/reveal";
 import { domains } from "@/data/taxonomy";
+import { formatDate } from "@/lib/format";
 import { domainStats, indicators, meta, totals } from "@/lib/selectors";
 
 const ENTRIES = [
@@ -58,7 +59,7 @@ export default function Home() {
             <HeroItem>
               <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
                 Het register vertaalt de acties uit de Blauwdruk G40 naar monitoringsvragen. Per vraag zie je welke
-                bestaande, landsdekkende indicatoren antwoord geven. Bij elke indicator staan de bron, het
+                bestaande indicatoren antwoord geven. Bij elke indicator staan de bron, het
                 schaalniveau, de actualiteit en de geschiktheid.
               </p>
             </HeroItem>
@@ -81,7 +82,7 @@ export default function Home() {
                 {[
                   [totals.indicators, "indicatoren in het register"],
                   [totals.bronnen, "bronnen en dashboards"],
-                  [totals.questions, "monitoringsvragen"],
+                  [totals.questionsGeschikt, "monitoringsvragen met een geschikte indicator"],
                   [totals.actions, "Blauwdruk G40-acties"],
                 ].map(([n, l]) => (
                   <div key={l as string} className="border-l-2 border-dmi-gold pl-4">
@@ -166,7 +167,7 @@ export default function Home() {
         <section className="grid gap-4 md:grid-cols-3">
           {[
             { href: "/blauwdruk/matrix", icon: LayoutGrid, title: "Dekkingsmatrix", text: "Welke G40-acties zijn al goed te monitoren, en waar zitten de gaten?" },
-            { href: "/methodiek", icon: Workflow, title: "Proces & methodiek", text: "Hoe de indicatoren zijn beoordeeld, en de tijdlijn naar versie 1.0." },
+            { href: "/methodiek", icon: Workflow, title: "Proces & methodiek", text: "Hoe de indicatoren zijn beoordeeld, de indicatortypen en de tijdlijn." },
             { href: "/user-stories", icon: Network, title: "User stories & CPT", text: "Wat het DMI-dashboard moet kunnen, gekoppeld aan functies uit de Digital Twin CPT." },
           ].map((c) => (
             <Link key={c.href} href={c.href} className="group flex gap-4 rounded-xl border border-border bg-white p-5 hover:border-dmi-blue-200 hover:shadow-dmi-md">
@@ -180,7 +181,7 @@ export default function Home() {
         </section>
 
         <p className="text-xs text-muted-foreground">
-          Gebaseerd op concept v{meta.version}. De inhoud kan nog wijzigen na de toetsing door de DMI Indicatoren community.
+          Gebaseerd op versie {meta.version} van het register ({formatDate(meta.versionDate)}), de definitieve versie van 2026.
         </p>
       </Container>
     </>
