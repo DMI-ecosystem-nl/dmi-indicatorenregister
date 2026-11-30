@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { FlaskConical } from "lucide-react";
+import { BadgeCheck } from "lucide-react";
 import { domainOrder, domains } from "@/data/taxonomy";
+import { formatDate } from "@/lib/format";
 import { meta, totals } from "@/lib/selectors";
 import { buildSearchIndex } from "@/lib/search-index";
 import { CommandSearch } from "./command-search";
@@ -33,18 +34,15 @@ function Brand() {
   );
 }
 
-function ConceptCard() {
+function VersionCard() {
   return (
     <Link
       href="/over"
-      className="block rounded-xl bg-dmi-navy p-3 text-xs text-white/85 transition-colors hover:bg-dmi-blue"
+      className="flex items-center gap-1.5 rounded-xl bg-dmi-navy px-3 py-2 text-xs text-white/85 transition-colors hover:bg-dmi-blue"
     >
-      <span className="flex items-center gap-1.5 font-semibold text-dmi-gold">
-        <FlaskConical className="size-3.5" /> Concept v{meta.version}
-      </span>
-      <span className="mt-1 block leading-relaxed">
-        Werkbaar concept, in toetsing bij de DMI Indicatoren community. Versie 1.0 komt op 2 december 2026.
-      </span>
+      <BadgeCheck className="size-3.5 shrink-0 text-dmi-gold" aria-hidden />
+      <span className="font-semibold text-dmi-gold">Versie {meta.version}</span>
+      <span>· {formatDate(meta.versionDate)}</span>
     </Link>
   );
 }
@@ -69,7 +67,7 @@ export function SiteSidebar() {
         </div>
         <div className="space-y-3 border-t border-border p-3">
           <FeedbackDialog variant="sidebar" />
-          <ConceptCard />
+          <VersionCard />
         </div>
       </aside>
 
@@ -80,7 +78,7 @@ export function SiteSidebar() {
             <CommandSearch items={index} variant="icon" />
             <FeedbackDialog variant="icon" />
             <MobileMenu data={data}>
-              <ConceptCard />
+              <VersionCard />
             </MobileMenu>
           </div>
         </div>

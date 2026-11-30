@@ -34,8 +34,8 @@ export const ecoNodes: Record<EcoNodeId, EcoNode> = {
     title: "Indicatorenregister",
     subtitle: "Beschikbare en gewenste indicatoren en metadata",
     body: [
-      "Het register geeft een overzicht van bestaande, landsdekkende indicatoren. Samen beschrijven zij slimme duurzame verstedelijking en mobiliteitsvernieuwing.",
-      "Het register bevat geschikte indicatoren (‘Geschikt’). Deze kun je direct gebruiken, of na een kleine bewerking.",
+      "Het register geeft een overzicht van bestaande monitoringsindicatoren. Samen geven zij een integraal overzicht van de staat van slimme duurzame verstedelijking en mobiliteitsvernieuwing op regionaal niveau.",
+      "Het register bevat geschikte indicatoren (‘Geschikt’) die antwoord geven op de monitoringsbehoefte en ook aan een aantal kwaliteitscriteria voldoen. De geschikte indicatoren zijn direct te gebruiken.",
       "Het register noemt ook gewenste indicatoren (‘Gewenst’). Daarvoor is een duidelijke informatiebehoefte, maar nog geen complete of landsdekkende bron. Dat is een signaal voor data-aanbieders.",
       "Het register komt op de PDX. Daar kunnen gemeenten en data-aanbieders het vinden en gebruiken.",
     ],

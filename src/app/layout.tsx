@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, IBM_Plex_Sans, IBM_Plex_Sans_Condensed } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
-import { ConceptBanner } from "@/components/concept-banner";
+import { VersionBanner } from "@/components/version-banner";
 import { MotionProvider } from "@/components/motion-provider";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteSidebar } from "@/components/site-sidebar";
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     template: "%s · DMI Indicatorenregister",
   },
   description:
-    "Het DMI indicatorenregister voor slimme duurzame verstedelijking en mobiliteitsvernieuwing: van Blauwdruk G40-acties via monitoringsvragen naar bestaande, landsdekkende indicatoren.",
+    "Het DMI indicatorenregister voor slimme duurzame verstedelijking en mobiliteitsvernieuwing: van Blauwdruk G40-acties via monitoringsvragen naar bestaande indicatoren.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -47,7 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <div className="lg:flex">
               <SiteSidebar />
               <div className="flex min-h-screen min-w-0 flex-1 flex-col">
-                <ConceptBanner />
+                <VersionBanner />
                 <main className="flex-1">{children}</main>
                 <SiteFooter />
               </div>

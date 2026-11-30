@@ -22,7 +22,7 @@ export function SiteFooter() {
           <img src="/dmi-logo.svg" alt="DMI Ecosysteem" className="h-9" />
           <p className="max-w-sm text-sm text-muted-foreground">
             Indicatorenregister voor slimme duurzame verstedelijking en mobiliteitsvernieuwing.
-            Concept v{meta.version} ({formatDate(meta.versionDate)}).
+            Versie {meta.version} ({formatDate(meta.versionDate)}).
           </p>
         </div>
         <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm sm:grid-cols-4">
@@ -35,7 +35,7 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-border/70">
         <p className="mx-auto max-w-7xl px-4 py-3 text-[11px] text-muted-foreground sm:px-6 lg:px-8">
-          DMI Ecosysteem · Werkbaar concept: de inhoud kan nog wijzigen.
+          DMI Ecosysteem · Versie {meta.version}, de definitieve versie van 2026.
         </p>
       </div>
     </footer>

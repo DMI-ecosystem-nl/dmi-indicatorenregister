@@ -17,18 +17,18 @@ lucide-react, Motion. Huisstijl: DMI design-system tokens (IBM Plex, navy/goud).
 | `/vragen`, `/vragen/[slug]` | Ingang 3: monitoringsvragen met alle beoordeelde kandidaten |
 | `/indicatoren`, `/indicatoren/[slug]` | Catalogus met facetten (URL-gestuurd), kaarten/tabel, detailpagina met metadata |
 | `/ecosysteem` | Interactief DMI-ecosysteem (vraag, aanbod, register, PDX, dashboard, CSC) |
-| `/methodiek` | Werkwijze, criteria, geschiktheid, indicatortypen, voortgang, tijdlijn |
+| `/methodiek` | Werkwijze, criteria, geschiktheid, indicatortypen (keten en per domein), tijdlijn |
 | `/user-stories` | MVP-user stories ↔ beleidsbouwblokken ↔ Digital Twin CPT |
 | `/over` | Colofon, status en bronverwerking |
 
 ## Data bijwerken
 
-1. Zet de nieuwe uitdraai in `source-docs/` (Excel `*Uitdraai <versie>*.xlsx`; de hoogste versie
-   in de bestandsnaam wint).
+1. Zet het nieuwe register in `source-docs/` (Excel `*Indicatorenregister - versie <versie>*.xlsx`, of
+   vóór v1.0 `*Uitdraai <versie>*.xlsx`; de hoogste versie in de bestandsnaam wint).
 2. `npm run extract` (vereist Python 3 met `openpyxl`).
 3. Controleer de rapportage (aantallen en waarschuwingen).
 
-De uitdraai is de enige bron voor de indicatoren: geschiktheid, hoofddomein en relevante domeinen,
+Dat register is de enige bron voor de indicatoren: geschiktheid, hoofddomein en relevante domeinen,
 beschrijving, brondata, Blauwdruk G40-koppeling en metadata. Het werkbare concept
 (`*Indicatorenregister*werkbaar concept*.xlsx`) levert alleen achtergrond: de Blauwdruk G40-vertaling,
 de formulering van de monitoringsvragen, de definities en de proces-/tijdlijngegevens.

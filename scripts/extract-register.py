@@ -7,9 +7,10 @@ Run with `npm run extract` after any revision of the sources.
 
 Sources
 -------
-* Excel "Uitdraai <versie> ... register" — the register itself. One sheet with
-  every Geschikt and Gewenst indicator and its metadata. The file with the
-  highest version number in its name wins (v0.96 on 22-11-2026). This is the
+* Excel "DMI Indicatorenregister - versie <versie> - online" (earlier:
+  "Uitdraai <versie> ...") — the register itself. One sheet with every
+  Geschikt and Gewenst indicator and its metadata. The file with the highest
+  version number in its name wins (v1.0 on 27-11-2026). This is the
   ONLY source of indicator content: names, assessment, domains, source links,
   descriptions, metadata, Blauwdruk G40 links and the monitoringsvragen they
   answer. Older register versions (v0.9 Excel, v0.91 PDF, v0.94 uitdraai) are
@@ -76,16 +77,25 @@ def find_source(pattern: str) -> Path:
     return matches[-1]
 
 
-def find_uitdraai() -> Path:
-    """The 'Uitdraai' Excel with the highest version number in its file name."""
+def find_register() -> Path:
+    """The register Excel with the highest version number in its file name.
+
+    Up to v0.96 the register came as "Uitdraai <versie> ..."; from v1.0 it is
+    "DMI Indicatorenregister - versie <versie> - online". The werkbaar concept
+    (background, also "versie 0.9") is never the register.
+    """
 
     def version(p: Path) -> tuple[int, ...]:
-        m = re.search(r"(\d+)\.(\d+)", p.name)
+        m = re.search(r"(?:uitdraai|versie)\s*v?(\d+)\.(\d+)", p.name, re.IGNORECASE)
         return (int(m.group(1)), int(m.group(2))) if m else (0, 0)
 
-    matches = sources("*uitdraai*.xlsx")
+    matches = [
+        p
+        for p in sources("*uitdraai*.xlsx") + sources("*indicatorenregister*versie*.xlsx")
+        if "werkbaar concept" not in p.name.lower()
+    ]
     if not matches:
-        sys.exit(f"No 'Uitdraai' Excel in {DOCS}")
+        sys.exit(f"No register Excel ('Uitdraai …' or '… versie X.Y …') in {DOCS}")
     return max(matches, key=version)
 
 
@@ -374,11 +384,10 @@ def read_meta(wb, register: dict) -> dict:
         "versionDate": register["date"],
         "sources": [
             {"version": register["version"], "date": register["date"], "format": "xlsx",
-             "title": "Uitdraai DMI indicatorenregister",
+             "title": "DMI indicatorenregister",
              "role": "Het register: alle indicatoren met geschiktheid, domeinen, bron, beschrijving en metadata."},
-            {"version": None, "date": base_date_iso, "format": "xlsx",
-             "title": "DMI Indicatorenregister – werkbaar concept",
-             "role": "Achtergrond: Blauwdruk G40-vertaling, formulering van de monitoringsvragen en het proces."},
+            # The werkbaar concept (background) is not listed: it is a superseded
+            # draft that visitors cannot get.
         ],
         "backgroundDate": base_date_iso,
         "intro": clean(v("K2")) or "",
@@ -430,7 +439,7 @@ def ts(value) -> str:
 
 
 def main() -> None:
-    register_path = find_uitdraai()
+    register_path = find_register()
     base_path = find_source("*indicatorenregister*werkbaar concept*.xlsx")
     print(f"Register:   {register_path.name}\nBackground: {base_path.name}")
 

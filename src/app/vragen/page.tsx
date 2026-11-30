@@ -16,8 +16,8 @@ export default function VragenPage() {
         description={
           <>
             De acties uit de Blauwdruk G40 zijn vertaald naar monitoringsvragen. Hier staan de{" "}
-            {totals.questions} vragen met minstens één indicator in het register. Vragen vanaf V.700 komen uit het
-            aanvullende wensenlijstje.
+            {totals.questions} vragen met minstens één indicator in het register. Bij {totals.questionsGeschikt}{" "}
+            daarvan is een geschikte indicator. Vragen vanaf V.700 komen uit het aanvullende wensenlijstje.
           </>
         }
       >

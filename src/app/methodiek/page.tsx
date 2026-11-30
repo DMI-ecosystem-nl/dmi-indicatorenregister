@@ -1,62 +1,47 @@
 import type { Metadata } from "next";
-import { Check, Circle, CircleDot } from "lucide-react";
+import { Check } from "lucide-react";
 import { GeschiktheidBadge } from "@/components/geschiktheid-badge";
+import { IndicatorTypeChain } from "@/components/indicator-type-chain";
 import { Container, PageHeader } from "@/components/page-header";
 import { Reveal } from "@/components/reveal";
-import { geschiktheidOrder, indicatorTypes } from "@/data/taxonomy";
+import { TypeByDomainChart } from "@/components/type-by-domain-chart";
+import { geschiktheidOrder } from "@/data/taxonomy";
 import { formatDate } from "@/lib/format";
-import { indicators, meta, totals } from "@/lib/selectors";
+import { meta, totals } from "@/lib/selectors";
 
 export const metadata: Metadata = { title: "Proces & methodiek" };
 
 const STEPS = [
-  { title: "Blauwdruk G40", text: "Beleidsacties uit de Blauwdruk G40 voor slimme duurzame verstedelijking en mobiliteitsvernieuwing." },
-  { title: "Vertaling (fase I)", text: "Per actie: welke doelen (I), hoe adresseren we die (II) en welke data zijn nodig (III)?" },
-  { title: "Monitoringsvragen", text: `${totals.questions} monitoringsvragen, verdeeld over de DMI-domeinen.` },
+  { title: "Startpunt: Blauwdruk G40", text: "Lijst met beleidsacties voor slimme duurzame verstedelijking en mobiliteitsvernieuwing." },
+  { title: "Fase I: Vertaling beleidsacties", text: "Welke doelen zijn er, hoe adresseren we die en welke eenheden zijn nodig?" },
+  { title: "Fase II: Inventarisatie", text: "Welke beschikbare, bestaande indicatoren voldoen aan de monitoringsbehoefte?" },
+  { title: "Fase III: Matching", text: "Welke bestaande indicator past het best bij de monitoringsbehoefte?" },
   { title: "Beoordeling", text: "Bestaande indicatoren beoordeeld op de criteria hieronder, met expertsessies per domein." },
-  { title: "Register", text: `${totals.indicators} indicatoren Geschikt of Gewenst in v${meta.version}. De community toetst deze selectie voor versie 1.0.` },
+  {
+    title: "Indicatorenregister",
+    text: `${totals.questionsGeschikt} monitoringsbehoeften, ${totals.counts.goed} geschikte indicatoren, ${totals.counts.gewenst} gewenste indicatoren.`,
+  },
 ];
 
 const CRITERIA = [
-  "Compleetheid",
-  "Relevantie binnen de scope van DMI",
-  "Overlap met de Blauwdruk G40",
-  "Beschikbaarheid van data",
-  "Landsdekkende en regionale cijfers",
-  "Meest recente data",
-  "Beheerder van de data",
-  "Aanwezigheid van historie",
+  { title: "Openbaarheid van data", text: "Is de data openbaar?" },
+  { title: "Toegankelijkheid van data", text: "Is de data vrij te gebruiken?" },
+  {
+    title: "Updatefrequentie",
+    text: "Bij voorkeur minstens eens per twee jaar. De laatste update is in ieder geval niet ouder dan vijf jaar.",
+  },
+  { title: "Dekking", text: "Voor alle zones in Nederland is data beschikbaar." },
+  { title: "Historie", text: "Bij voorkeur zijn er historische informatiepunten." },
+  {
+    title: "Laagste beschikbare schaalniveau",
+    text: "Minstens gemeente. Soms is een hoger schaalniveau genoeg, bijvoorbeeld bij regio-overstijgende kwesties zoals netcapaciteit.",
+  },
 ];
 
-function StatusCell({ value }: { value: string | null }) {
-  if (!value) return <td className="px-2 py-2 text-center text-muted-foreground/50">–</td>;
-  const done = value === "Afgerond" || value === "Compleet";
-  const Icon = done ? Check : value === "Opgestart" || value === "Concept" ? CircleDot : Circle;
-  return (
-    <td className="px-2 py-2">
-      <span
-        className={
-          done
-            ? "inline-flex items-center gap-1 rounded-full bg-[#e4f2e0] px-2 py-0.5 text-[11px] text-[#2b5a3a]"
-            : "inline-flex items-center gap-1 rounded-full bg-[#fdeecd] px-2 py-0.5 text-[11px] text-[#7a5410]"
-        }
-      >
-        <Icon className="size-3" /> {value}
-      </span>
-    </td>
-  );
-}
-
 export default function MethodiekPage() {
-  const typeCounts = indicatorTypes.map((t) => ({
-    ...t,
-    count: indicators.filter((i) => i.type === t.value).length,
-  }));
-  const maxType = Math.max(...typeCounts.map((t) => t.count));
   const timeline = [
     ...meta.timeline.map((t) => ({ ...t, future: false })),
-    { date: meta.versionDate, title: `Concept v${meta.version} van het register`, future: false },
-    { date: "2026-11-27", title: "Afronding versie 1.0 van het register", future: true },
+    { date: meta.versionDate, title: `Versie ${meta.version} van het register`, future: false },
     { date: "2026-12-02", title: "Oplevering versie 1.0 indicatorenregister en dashboard", future: true },
   ].sort((a, b) => a.date.localeCompare(b.date));
 
@@ -71,7 +56,7 @@ export default function MethodiekPage() {
       <Container className="space-y-16 py-10">
         <section>
           <h2 className="mb-5 font-heading text-xl font-semibold text-dmi-navy">Van beleid naar indicator</h2>
-          <ol className="grid gap-3 md:grid-cols-5">
+          <ol className="grid gap-3 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6">
             {STEPS.map((s, i) => (
               <Reveal as="li" key={s.title} delay={i * 0.08} className="relative h-full rounded-xl border border-border bg-white p-4 shadow-dmi-sm">
                   <span className="flex size-8 items-center justify-center rounded-full bg-dmi-navy font-heading text-sm font-bold text-white">
@@ -89,8 +74,12 @@ export default function MethodiekPage() {
             <h2 className="mb-4 font-heading text-xl font-semibold text-dmi-navy">Beoordelingscriteria</h2>
             <ul className="grid gap-2 sm:grid-cols-2">
               {CRITERIA.map((c) => (
-                <li key={c} className="flex items-center gap-2 rounded-lg border border-border bg-white px-3 py-2 text-sm">
-                  <Check className="size-4 shrink-0 text-[#2f7d4f]" /> {c}
+                <li key={c.title} className="flex gap-2 rounded-lg border border-border bg-white px-3 py-2.5 text-sm">
+                  <Check className="mt-0.5 size-4 shrink-0 text-[#2f7d4f]" />
+                  <span>
+                    <span className="block font-medium text-dmi-navy">{c.title}</span>
+                    <span className="block text-muted-foreground">{c.text}</span>
+                  </span>
                 </li>
               ))}
             </ul>
@@ -115,62 +104,22 @@ export default function MethodiekPage() {
         </section>
 
         <section>
-          <h2 className="mb-1 font-heading text-xl font-semibold text-dmi-navy">Indicatortypen: van context tot impact</h2>
-          <p className="mb-5 text-sm text-muted-foreground">
-            Elke indicator heeft een type in de keten van context naar impact. Balk: aantal indicatoren in het register per type.
+          <h2 className="mb-1 font-heading text-xl font-semibold text-dmi-navy">Indicatortypen: van inputs tot impacts</h2>
+          <p className="mb-5 max-w-3xl text-sm text-muted-foreground">
+            Elke indicator heeft een type. Van links naar rechts gaat het van beleid, via de fysieke leefomgeving, naar
+            de samenleving. Per type: de vraag die het beantwoordt, een voorbeeld en het aantal indicatoren in het
+            register.
           </p>
-          <div className="overflow-x-auto">
-            <ol className="flex min-w-[760px] items-stretch gap-1.5">
-              {typeCounts.map((t, i) => (
-                <Reveal as="li" key={t.value} delay={i * 0.05} className="flex flex-1 flex-col rounded-lg border border-border bg-white p-3">
-                    <span className="dmi-tag text-[10px] text-dmi-blue">{t.value}</span>
-                    <span className="font-heading text-sm font-semibold text-dmi-navy">{t.label}</span>
-                    <span className="mt-1 text-[11px] leading-snug text-muted-foreground">{t.description}</span>
-                    <div className="mt-auto pt-3">
-                      <div className="relative h-16 rounded bg-dmi-blue-050">
-                        <div className="absolute inset-x-2 bottom-0 rounded-t-[4px] bg-dmi-navy" style={{ height: `${(t.count / maxType) * 100}%` }} />
-                      </div>
-                      <p className="mt-1 text-[11px] text-muted-foreground tabular-nums">
-                        <strong className="text-dmi-navy">{t.count}</strong>
-                      </p>
-                    </div>
-                </Reveal>
-              ))}
-            </ol>
-          </div>
-          <p className="mt-2 text-xs text-muted-foreground">
-            {indicators.filter((i) => i.type === null).length} indicatoren hebben (nog) geen type.
-          </p>
+          <IndicatorTypeChain />
         </section>
 
         <section>
-          <h2 className="mb-4 font-heading text-xl font-semibold text-dmi-navy">Voortgang per domein</h2>
-          <div className="overflow-x-auto rounded-xl border border-border bg-white shadow-dmi-sm">
-            <table className="w-full min-w-[820px] text-sm">
-              <thead className="bg-dmi-blue-050 text-left text-xs text-muted-foreground">
-                <tr>
-                  <th className="px-3 py-2 font-medium">Domein</th>
-                  {meta.phases.map((p) => (
-                    <th key={p.code} className="px-2 py-2 font-medium">
-                      <span className="block text-dmi-navy">{p.code}</span>
-                      <span className="block font-normal">{p.name}</span>
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border">
-                {meta.phaseStatus.map((r) => (
-                  <tr key={r.domain}>
-                    <td className="px-3 py-2 font-medium text-dmi-navy">{r.domain}</td>
-                    {r.statuses.map((s, i) => (
-                      <StatusCell key={i} value={i === 0 ? "Afgerond" : s} />
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="mt-2 text-xs text-muted-foreground">Stand op {formatDate(meta.backgroundDate)}.</p>
+          <h2 className="mb-1 font-heading text-xl font-semibold text-dmi-navy">Indicatortypen per DMI-domein</h2>
+          <p className="mb-5 max-w-3xl text-sm text-muted-foreground">
+            Per domein het aandeel van elk indicatortype. Zo zie je in welke domeinen het register vooral outputs meet,
+            en waar ook het effect op mensen (outcomes en impacts) in beeld is.
+          </p>
+          <TypeByDomainChart />
         </section>
 
         <section>
