@@ -4,9 +4,9 @@ import { typeCounts } from "@/lib/selectors";
 import { cn } from "@/lib/utils";
 
 const CHAIN_GROUPS: { group: IndicatorTypeGroup; span: string; tone: string; line: string }[] = [
-  { group: "beleid", span: "col-span-2", tone: "bg-[#fbeee4] text-[#8a3a0d]", line: "border-[#c25e22]" },
-  { group: "fysiek", span: "col-span-2", tone: "bg-[#e9f4e4] text-[#1f5e30]", line: "border-[#3d8a4c]" },
-  { group: "samenleving", span: "col-span-5", tone: "bg-[#e9eefb] text-[#1f3a8f]", line: "border-[#3a62d6]" },
+  { group: "beleid", span: "col-span-2", tone: "bg-[#fdeecd] text-[#8a5a12]", line: "border-[#e3a52b]" },
+  { group: "fysiek", span: "col-span-2", tone: "bg-[#e4f2e0] text-[#4e6838]", line: "border-[#7fc27c]" },
+  { group: "samenleving", span: "col-span-5", tone: "bg-dmi-blue-100 text-dmi-navy", line: "border-dmi-blue" },
 ];
 
 /**
@@ -30,13 +30,13 @@ export function IndicatorTypeChain() {
                   className="flex min-h-14 flex-col justify-center rounded-t-[11px] px-3 py-2"
                   style={{ backgroundColor: t.color, color: t.ink }}
                 >
-                  <span className="text-[10px] font-medium tabular-nums opacity-80">{t.value}</span>
+                  <span className="dmi-tag text-[10px] tabular-nums opacity-80">{t.value}</span>
                   <span className="font-heading text-sm font-semibold leading-tight">{t.label}</span>
                 </div>
                 {i < chain.length - 1 && (
                   <ArrowRight
                     aria-hidden
-                    className="absolute -right-[13px] top-[1.3rem] z-10 size-4 rounded-full bg-white text-muted-foreground"
+                    className="absolute -right-[13px] top-[1.3rem] z-10 size-4 rounded-full bg-white text-dmi-navy"
                   />
                 )}
                 <div className="flex flex-1 flex-col px-3 py-3">
@@ -68,7 +68,7 @@ export function IndicatorTypeChain() {
             {indicatorTypeScales.map(([from, to]) => (
               <li
                 key={from}
-                className="flex items-center justify-between rounded-lg bg-gradient-to-r from-[#fdf3ea] to-[#f6b98d] px-3 py-1.5 text-sm font-medium text-dmi-navy"
+                className="flex items-center justify-between rounded-lg bg-gradient-to-r from-[#fef8ea] to-dmi-gold px-3 py-1.5 text-sm font-medium text-dmi-navy"
               >
                 <span>{from}</span>
                 <span>{to}</span>

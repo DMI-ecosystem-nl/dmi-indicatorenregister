@@ -203,8 +203,10 @@ export interface IndicatorTypeInfo {
   example?: string;
   group: IndicatorTypeGroup;
   /**
-   * Fill colour. Per group one hue, light to dark (ordinal ramps checked with the
-   * dataviz validator). Always shown with the type name; never colour alone.
+   * Fill colour, from the DMI tokens: grey (context), gold (beleid), DMI green
+   * (fysieke leefomgeving) and DMI blue to navy (samenleving). Per group one hue,
+   * light to dark (ordinal ramps checked with the dataviz validator). Always shown
+   * with the type name; never colour alone.
    */
   color: string;
   /** Text colour for a label printed inside a fill of this colour. */
@@ -213,33 +215,33 @@ export interface IndicatorTypeInfo {
 
 /** Indicator chain from context to impact (column Indicator_Type). */
 export const indicatorTypes: IndicatorTypeInfo[] = [
-  { value: 0, label: "Context", en: "Context", group: "context", color: "#a3a3a3", ink: "#1a1a1a",
+  { value: 0, label: "Context", en: "Context", group: "context", color: "#9aa3b0", ink: "#1a1f29",
     description: "Achtergrondkenmerken van het gebied" },
-  { value: 1, label: "Inputs", en: "Inputs", group: "beleid", color: "#e08a50", ink: "#1a1a1a",
+  { value: 1, label: "Inputs", en: "Inputs", group: "beleid", color: "#e3a52b", ink: "#1a1f29",
     description: "Ingezette middelen en randvoorwaarden",
     question: "Wat wordt geïnvesteerd?", example: "Bijv. budget, personeel en politiek commitment." },
-  { value: 2, label: "Activiteiten", en: "Activities", group: "beleid", color: "#a9430c", ink: "#ffffff",
+  { value: 2, label: "Activiteiten", en: "Activities", group: "beleid", color: "#8a5a12", ink: "#ffffff",
     description: "Wat er wordt gedaan",
     question: "Wat wordt gedaan (proces)?", example: "Bijv. aantal km gepland fietspad." },
-  { value: 3, label: "Outputs", en: "Outputs", group: "fysiek", color: "#62b450", ink: "#1a1a1a",
+  { value: 3, label: "Outputs", en: "Outputs", group: "fysiek", color: "#7fc27c", ink: "#1a1f29",
     description: "Directe resultaten van activiteiten",
     question: "Wat wordt opgeleverd?", example: "Bijv. hoeveelheid boomkroonbedekking." },
-  { value: 4, label: "Omgevingstoestand", en: "Environmental state", group: "fysiek", color: "#226e37", ink: "#ffffff",
+  { value: 4, label: "Omgevingstoestand", en: "Environmental state", group: "fysiek", color: "#4e6838", ink: "#ffffff",
     description: "Toestand van de fysieke leefomgeving",
     question: "Hoe is de leefomgeving?", example: "Bijv. concentraties luchtverontreiniging en geluidsniveaus." },
-  { value: 5, label: "Blootstelling", en: "Exposure", group: "samenleving", color: "#7fa3ee", ink: "#1a1a1a",
+  { value: 5, label: "Blootstelling", en: "Exposure", group: "samenleving", color: "#86ade4", ink: "#1a1f29",
     description: "Mate waarin mensen worden blootgesteld",
     question: "In welke mate worden mensen blootgesteld?", example: "Bijv. % bewoners binnen 300 m van groen." },
-  { value: 6, label: "Percepties", en: "Perceptions", group: "samenleving", color: "#5a85e8", ink: "#1a1a1a",
+  { value: 6, label: "Percepties", en: "Perceptions", group: "samenleving", color: "#5583c4", ink: "#ffffff",
     description: "Hoe bewoners hun omgeving ervaren",
     question: "Hoe ervaren mensen dit?", example: "Bijv. ervaren veiligheid en toegankelijkheid." },
-  { value: 7, label: "Gedrag", en: "Behaviours", group: "samenleving", color: "#3a62d6", ink: "#ffffff",
+  { value: 7, label: "Gedrag", en: "Behaviours", group: "samenleving", color: "#27538d", ink: "#ffffff",
     description: "Wat mensen doen",
     question: "Wat doen mensen?", example: "Bijv. aandeel verplaatsingen te voet of per fiets, of tijd buiten." },
-  { value: 8, label: "Outcomes", en: "Outcomes", group: "samenleving", color: "#2343b0", ink: "#ffffff",
+  { value: 8, label: "Outcomes", en: "Outcomes", group: "samenleving", color: "#19365d", ink: "#ffffff",
     description: "Effecten op korte en middellange termijn",
     question: "Wat gebeurt er met mensen?", example: "Bijv. prevalentie van obesitas en astma." },
-  { value: 9, label: "Impacts", en: "Impacts", group: "samenleving", color: "#0f2770", ink: "#ffffff",
+  { value: 9, label: "Impacts", en: "Impacts", group: "samenleving", color: "#0b1d36", ink: "#ffffff",
     description: "Maatschappelijke effecten op lange termijn",
     question: "Wat verandert er in de samenleving?", example: "Bijv. afname van gezondheidsverschillen." },
 ];
