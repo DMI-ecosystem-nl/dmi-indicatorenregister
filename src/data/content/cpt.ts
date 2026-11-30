@@ -4,13 +4,17 @@
 
 export type CptGroup = "DS" | "IR" | "IC" | "MG" | "TW" | "UX";
 
+/**
+ * Group colours from the DMI tokens: the fill is a light tint, the border the
+ * token itself (DMI blue, the four DMI theme colours, DMI grey, DMI danger surface).
+ */
 export const cptGroups: Record<CptGroup, { label: string; bg: string; border: string }> = {
-  DS: { label: "Data Services", bg: "#eef4fc", border: "#c9daf2" },
-  IR: { label: "Integration", bg: "#fdf8e8", border: "#efe0ac" },
-  IC: { label: "Intelligence", bg: "#f5f1fb", border: "#ddd0ef" },
-  UX: { label: "UX", bg: "#eef8f5", border: "#c5e5da" },
-  MG: { label: "Management", bg: "#f6f7f8", border: "#dcdfe3" },
-  TW: { label: "Trustworthiness", bg: "#fbefec", border: "#efcfc8" },
+  DS: { label: "Data Services", bg: "#ddeaf9", border: "#abccf1" }, // dmi-blue-100 / -200
+  IR: { label: "Integration", bg: "#fdf1d8", border: "#f8d79c" }, // theme logistiek
+  IC: { label: "Intelligence", bg: "#f4ebfc", border: "#dabff5" }, // theme digital twins
+  UX: { label: "UX", bg: "#e9f8f7", border: "#c0ecea" }, // theme mobiliteit
+  MG: { label: "Management", bg: "#f0f0f0", border: "#d6d6d6" }, // dmi-gray-100
+  TW: { label: "Trustworthiness", bg: "#f6e0df", border: "#ebc3c1" }, // danger surface
 };
 
 /** [code, name] laid out as the CPT: 8 rows × 8 columns, null = empty slot. */

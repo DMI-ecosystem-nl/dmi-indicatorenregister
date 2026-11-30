@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, IBM_Plex_Sans, IBM_Plex_Sans_Condensed } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next";
 import { VersionBanner } from "@/components/version-banner";
 import { MotionProvider } from "@/components/motion-provider";
 import { SiteFooter } from "@/components/site-footer";
@@ -54,7 +53,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </div>
           </TooltipProvider>
         </MotionProvider>
-        <Analytics />
       </body>
     </html>
   );

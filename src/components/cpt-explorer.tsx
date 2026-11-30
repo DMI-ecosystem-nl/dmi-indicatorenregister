@@ -62,7 +62,7 @@ export function CptExplorer() {
                   className={cn("relative rounded-lg border px-2 py-1.5 text-center", on && "shadow-dmi-sm")}
                   style={{
                     backgroundColor: g.bg,
-                    borderColor: on ? "#19365d" : g.border,
+                    borderColor: on ? "var(--dmi-navy)" : g.border,
                     borderWidth: on ? 2 : 1,
                   }}
                   title={`${code} · ${name}`}
