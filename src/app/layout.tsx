@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { IBM_Plex_Mono, IBM_Plex_Sans, IBM_Plex_Sans_Condensed } from "next/font/google";
 import { VersionBanner } from "@/components/version-banner";
 import { MotionProvider } from "@/components/motion-provider";
@@ -53,6 +54,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </div>
           </TooltipProvider>
         </MotionProvider>
+        {/* Simple Analytics: privacy-first, no cookies. Visits count under the page's hostname, as added in the dashboard. */}
+        <Script src="https://scripts.simpleanalyticscdn.com/latest.js" strategy="afterInteractive" />
+        <noscript>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="https://queue.simpleanalyticscdn.com/noscript.gif" alt="" referrerPolicy="no-referrer-when-downgrade" />
+        </noscript>
       </body>
     </html>
   );
